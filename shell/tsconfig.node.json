@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "strict": true,
+    "types": ["node"]
+  },
+  /* Config de tooling de Node. vite.config.ts se deja fuera del typecheck a
+     proposito: @originjs/vite-plugin-federation declara su opcion `singleton`
+     comentada en sus .d.ts, y Vite transpila su propia config sin tsc. */
+  "include": ["vitest.config.ts"]
+}

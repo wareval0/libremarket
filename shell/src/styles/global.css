@@ -1,0 +1,37 @@
+:root {
+  --andes-azul: #1B4F72;
+  --andes-azul-claro: #2E6DA4;
+  --andes-dorado: #F39C12;
+  --blanco: #FFFFFF;
+  --gris-claro: #F5F5F5;
+  --gris-texto: #7F8C8D;
+  --texto: #222222;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--gris-claro);
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}

@@ -1,0 +1,49 @@
+# compose.solution.yaml — LibreMarket: stack completo (SOLUCIÓN ejercicio final)
+# NO distribuir a los estudiantes antes de que completen el ejercicio.
+#
+# Arrancar: `docker compose -f compose.solution.yaml up --build`
+
+name: libremarket-solution
+
+services:
+  products-remote:
+    build:
+      context: ./products-remote
+      dockerfile: Dockerfile
+    networks:
+      - libremarket-net
+
+  analytics-remote:
+    build:
+      context: ./analytics-remote
+      dockerfile: Dockerfile
+    networks:
+      - libremarket-net
+
+  shell:
+    build:
+      context: ./shell
+      dockerfile: Dockerfile
+    networks:
+      - libremarket-net
+    depends_on:
+      - products-remote
+      - analytics-remote
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/security-headers.conf:/etc/nginx/security-headers.conf:ro
+    depends_on:
+      - shell
+      - products-remote
+      - analytics-remote
+    networks:
+      - libremarket-net
+
+networks:
+  libremarket-net:
+    driver: bridge

@@ -1,0 +1,73 @@
+<!doctype html>
+<!--
+  static-demo/products.html — DEMO PEDAGÓGICO (Paso 5 del tutorial).
+
+  Esto NO es parte de la app LibreMarket en ejecución. Es una simulación de cómo se
+  vería el catálogo si se generara con SSG (Static Site Generation): el HTML ya trae
+  el contenido COMPLETO y visible, sin necesidad de ejecutar JavaScript.
+
+  Compáralo con la SPA real (`curl http://localhost:8080/`), cuyo <body> solo contiene
+  un <div id="root"></div> vacío que React rellena en el navegador.
+-->
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Catálogo de productos artesanales colombianos — LibreMarket." />
+    <title>Catálogo · LibreMarket (demo SSG)</title>
+    <style>
+      body { font-family: system-ui, sans-serif; color: #222; background: #F5F5F5; margin: 0; }
+      header { background: #1B4F72; color: #FFF; padding: 1.5rem; }
+      h1 { margin: 0; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.25rem; padding: 2rem; max-width: 960px; margin: 0 auto; }
+      .card { background: #FFF; border: 1px solid #E5E5E5; border-radius: 10px; padding: 1rem; }
+      .cat { font-size: 0.7rem; text-transform: uppercase; color: #1B4F72; background: #F5F5F5; padding: 0.15rem 0.5rem; border-radius: 4px; }
+      .name { margin: 0.5rem 0 0.25rem; font-size: 1.05rem; }
+      .seller { margin: 0; font-size: 0.8rem; color: #7F8C8D; }
+      .price { color: #1B4F72; font-weight: 700; font-size: 1.15rem; }
+    </style>
+  </head>
+  <body>
+    <header><h1>Catálogo de productos · LibreMarket</h1></header>
+
+    <!-- El contenido está PRE-RENDERIZADO: un buscador o un bot de redes lo lee directo del HTML. -->
+    <main class="grid">
+      <article class="card">
+        <span class="cat">Artesanías</span>
+        <h2 class="name">Mochila wayuu</h2>
+        <p class="seller">Artesanas de La Guajira</p>
+        <p class="price">$280.000</p>
+      </article>
+      <article class="card">
+        <span class="cat">Alimentos</span>
+        <h2 class="name">Café de origen Huila</h2>
+        <p class="seller">Finca La Esperanza</p>
+        <p class="price">$45.000</p>
+      </article>
+      <article class="card">
+        <span class="cat">Artesanías</span>
+        <h2 class="name">Sombrero vueltiao</h2>
+        <p class="seller">Maestros del Zenú</p>
+        <p class="price">$185.000</p>
+      </article>
+      <article class="card">
+        <span class="cat">Alimentos</span>
+        <h2 class="name">Chocolate de mesa</h2>
+        <p class="seller">Chocolates Cali</p>
+        <p class="price">$22.000</p>
+      </article>
+      <article class="card">
+        <span class="cat">Hogar</span>
+        <h2 class="name">Hamaca de algodón</h2>
+        <p class="seller">Tejidos del Atlántico</p>
+        <p class="price">$320.000</p>
+      </article>
+      <article class="card">
+        <span class="cat">Joyería</span>
+        <h2 class="name">Esmeralda tallada</h2>
+        <p class="seller">Minas de Boyacá</p>
+        <p class="price">$950.000</p>
+      </article>
+    </main>
+  </body>
+</html>

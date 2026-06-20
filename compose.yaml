@@ -1,0 +1,47 @@
+# compose.yaml — LibreMarket: stack base
+# Levanta: shell, products-remote, nginx
+# El analytics-remote NO está incluido — se agrega en el ejercicio final
+#
+# Las imágenes se construyen localmente desde el código fuente.
+# Primera vez: `docker compose build`
+# Arrancar: `docker compose up`
+
+name: libremarket
+
+services:
+  products-remote:
+    build:
+      context: ./products-remote
+      dockerfile: Dockerfile
+    networks:
+      - libremarket-net
+    # Sin puerto expuesto al host — solo accesible via nginx
+
+  shell:
+    build:
+      context: ./shell
+      dockerfile: Dockerfile
+    networks:
+      - libremarket-net
+    depends_on:
+      - products-remote
+    # Sin puerto expuesto al host — solo accesible via nginx
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.template.conf:/etc/nginx/nginx.conf:ro
+      # Disponible para que el estudiante use `include` al completar los headers
+      # de seguridad en la Sección 4 (ver nginx.template.conf).
+      - ./nginx/security-headers.conf:/etc/nginx/security-headers.conf:ro
+    depends_on:
+      - shell
+      - products-remote
+    networks:
+      - libremarket-net
+
+networks:
+  libremarket-net:
+    driver: bridge
